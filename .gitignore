@@ -1,0 +1,29 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database (generated at runtime)
+database/*.db
+
+# Videos (bohot bari hoti hain)
+videos/*.mp4
+videos/*.avi
+videos/*.mov
+
+# Auto-generated slot data
+data/parking_slots.json
+
+# YOLO model weights (auto-download hoti hain)
+models/*.pt
+yolov8n.pt
+
+# Temp/cache folders
+temp/
+pipcache/
+
+# VS Code settings
+.vscode/

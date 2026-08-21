@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Parking Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+    <h1>🅿️ SMART PARKING SYSTEM</h1>
+    <span id="status-banner" class="status-banner">Loading...</span>
+</header>
+
+<section class="stats-row">
+    <div class="stat-card">
+        <div class="stat-value" id="stat-total">--</div>
+        <div class="stat-label">Total Slots</div>
+    </div>
+    <div class="stat-card occupied">
+        <div class="stat-value" id="stat-occupied">--</div>
+        <div class="stat-label">Occupied</div>
+    </div>
+    <div class="stat-card available">
+        <div class="stat-value" id="stat-available">--</div>
+        <div class="stat-label">Available</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="stat-rate">--</div>
+        <div class="stat-label">Occupancy Rate</div>
+    </div>
+</section>
+
+<section class="main-grid">
+    <div class="panel">
+        <h2>Parking Slot Status</h2>
+        <div id="slot-grid" class="slot-grid"></div>
+    </div>
+
+    <div class="panel">
+        <h2>Parking Usage (Last 12 Hours)</h2>
+        <canvas id="usageChart" height="220"></canvas>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Recent Activity</h2>
+    <div id="history-list" class="history-list"></div>
+</section>
+
+<script>
+    const REFRESH_MS = {{ refresh_ms }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
